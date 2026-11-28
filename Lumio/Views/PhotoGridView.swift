@@ -10,10 +10,36 @@ import SwiftUI
 struct PhotoGridView: View {
     @StateObject private var viewModel = PhotoGridViewModel()
     
+    private let columns = [
+        GridItem(.flexible(), spacing: 2),
+        GridItem(.flexible(), spacing: 2),
+        GridItem(.flexible(), spacing: 2)
+    ]
+    
     var body: some View {
-        Text("Photos: \(viewModel.photos.count)")
-            .task {
-                await viewModel.loadPhotos()
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 2) {
+                    ForEach(viewModel.photos) { photo in
+                        Color.clear
+                            .aspectRatio(1, contentMode: .fit)
+                            .overlay {
+                                AsyncImage(url: photo.webformatURL) { image in
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                } placeholder: {
+                                    Color.gray.opacity(0.2)
+                                }
+                            }
+                            .clipped()
+                    }
+                }
+                .navigationTitle("Lumio")
+                .task {
+                    await viewModel.loadPhotos()
+                }
             }
+        }
     }
 }
