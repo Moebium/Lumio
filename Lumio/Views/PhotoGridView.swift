@@ -35,10 +35,17 @@ struct PhotoGridView: View {
                             .clipped()
                     }
                 }
-                .navigationTitle("Lumio")
-                .task {
-                    await viewModel.loadPhotos()
+            }
+            .navigationTitle("Lumio")
+            .overlay {
+                if viewModel.isLoading && viewModel.photos.isEmpty {
+                    ProgressView()
+                } else if let message = viewModel.errorMessage {
+                    Text(message)
                 }
+            }
+            .task {
+                await viewModel.loadPhotos()
             }
         }
     }
