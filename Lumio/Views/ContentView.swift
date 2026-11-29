@@ -1,16 +1,17 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        PhotoGridView()
+        TabView {
+            PhotoGridView()
+                .tabItem {
+                    Label("Photos", systemImage: "photo.on.rectangle")
+                }
+            
+            SavedView()
+                .tabItem {
+                    Label("Saved", systemImage: "heart")
+                }
+        }
     }
-}
-
-#Preview {
-    PhotoGridView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
