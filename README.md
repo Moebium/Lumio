@@ -2,6 +2,15 @@
 
 A SwiftUI photo feed app for iOS, powered by the Pixabay API.
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/photos.png" width="200" alt="Photo grid">
+  <img src="screenshots/detail.png" width="200" alt="Photo detail">
+  <img src="screenshots/saved.png" width="200" alt="Saved favorites">
+  <img src="screenshots/videos.png" width="200" alt="Video feed">
+</p>
+
 ## Features
 
 - Photo grid with square tiles, loaded from the Pixabay API
@@ -16,7 +25,7 @@ A SwiftUI photo feed app for iOS, powered by the Pixabay API.
 - [x] Like and save favorites (stored locally)
 - [x] Video feed with vertical swipe
 - [ ] Unit tests with a mock service
-- [ ] App icon and screenshots
+- [x] App icon and screenshots
 
 ## Built with
 
