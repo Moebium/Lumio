@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PhotoDetailView: View {
     let photo: Photo
+    @EnvironmentObject private var favorites: FavoritesStore
     
     var body: some View {
         ScrollView {
@@ -36,5 +37,15 @@ struct PhotoDetailView: View {
         }
         .navigationTitle("Photo")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    favorites.toggle(photo)
+                } label: {
+                    Image(systemName: favorites.isFavorite(photo) ? "heart.fill" : "heart")
+                        .foregroundStyle(favorites.isFavorite(photo) ? Color.red : Color.primary)
+                }
+            }
+        }
     }
 }
