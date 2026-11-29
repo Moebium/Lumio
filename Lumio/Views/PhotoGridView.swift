@@ -24,12 +24,18 @@ struct PhotoGridView: View {
                         Color.clear
                             .aspectRatio(1, contentMode: .fit)
                             .overlay {
-                                AsyncImage(url: photo.webformatURL) { image in
-                                    image
-                                        .resizable()
-                                        .scaledToFill()
-                                } placeholder: {
-                                    Color.gray.opacity(0.2)
+                                AsyncImage(url: photo.webformatURL) { phase in
+                                    switch phase {
+                                    case .success(let image):
+                                        image
+                                            .resizable()
+                                            .scaledToFill()
+                                    case .failure:
+                                        Image(systemName: "photo")
+                                            .foregroundStyle(.secondary)
+                                    default:
+                                        Color.gray.opacity(0.2)
+                                    }
                                 }
                             }
                             .clipped()
