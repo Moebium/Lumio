@@ -8,6 +8,11 @@ struct ContentView: View {
                     Label("Photos", systemImage: "photo.on.rectangle")
                 }
             
+            VideoFeedView()
+                .tabItem {
+                    Label("Videos", systemImage: "play.rectangle")
+                }
+            
             SavedView()
                 .tabItem {
                     Label("Saved", systemImage: "heart")
