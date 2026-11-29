@@ -35,6 +35,9 @@ struct PhotoGridView: View {
                             .clipped()
                     }
                 }
+                Link("Photos provided by Pixabay", destination: URL(string: "https://pixabay.com")!)
+                    .font(.footnote)
+                    .padding()
             }
             .navigationTitle("Lumio")
             .overlay {

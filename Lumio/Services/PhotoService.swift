@@ -13,6 +13,13 @@ struct PhotoService: PhotoServiceProtocol {
     }
     
     func fetchPhotos(query: String) async throws -> [Photo] {
+        let cacheKey = "photo_\(query)"
+        
+        if let data = UserDefaults.standard.data(forKey: cacheKey),
+           let cached = try? JSONDecoder().decode(CachedPhotos.self, from: data),
+           Date().timeIntervalSince(cached.savedAt) < 60 * 60 * 24 {
+            return cached.photos
+        }
         var components = URLComponents(string: "https://pixabay.com/api/")
         components?.queryItems = [
             URLQueryItem(name: "key", value: apiKey),
@@ -26,6 +33,11 @@ struct PhotoService: PhotoServiceProtocol {
         
         let (data, _) = try await URLSession.shared.data(from: url)
         let response = try JSONDecoder().decode(PhotoResponse.self, from: data)
+        
+        let cached = CachedPhotos(photos: response.hits, savedAt: Date())
+        if let encoded = try? JSONEncoder().encode(cached) {
+            UserDefaults.standard.set(encoded, forKey: cacheKey)
+        }
         return response.hits
     }
 }
