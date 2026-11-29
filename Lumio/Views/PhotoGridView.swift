@@ -21,24 +21,29 @@ struct PhotoGridView: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 2) {
                     ForEach(viewModel.photos) { photo in
-                        Color.clear
-                            .aspectRatio(1, contentMode: .fit)
-                            .overlay {
-                                AsyncImage(url: photo.webformatURL) { phase in
-                                    switch phase {
-                                    case .success(let image):
-                                        image
-                                            .resizable()
-                                            .scaledToFill()
-                                    case .failure:
-                                        Image(systemName: "photo")
-                                            .foregroundStyle(.secondary)
-                                    default:
-                                        Color.gray.opacity(0.2)
+                        NavigationLink {
+                            PhotoDetailView(photo: photo)
+                        } label: {
+                            Color.clear
+                                .aspectRatio(1, contentMode: .fit)
+                                .overlay {
+                                    AsyncImage(url: photo.webformatURL) { phase in
+                                        switch phase {
+                                        case .success(let image):
+                                            image
+                                                .resizable()
+                                                .scaledToFill()
+                                        case .failure:
+                                            Image(systemName: "photo")
+                                                .foregroundStyle(.secondary)
+                                        default:
+                                            Color.gray.opacity(0.2)
+                                        }
                                     }
                                 }
-                            }
-                            .clipped()
+                                .clipped()
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 Link("Photos provided by Pixabay", destination: URL(string: "https://pixabay.com")!)
