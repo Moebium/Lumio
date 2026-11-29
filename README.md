@@ -1,6 +1,6 @@
 # Lumio
 
-A SwiftUI photo feed app for iOS, powered by the Pixabay API.
+A SwiftUI photo and video feed app for iOS, powered by the Pixabay API.
 
 ## Screenshots
 
@@ -14,9 +14,12 @@ A SwiftUI photo feed app for iOS, powered by the Pixabay API.
 ## Features
 
 - Photo grid with square tiles, loaded from the Pixabay API
+- Photo detail screen with author and tags
+- Like photos and save them to a local favorites list (persisted with UserDefaults)
+- Vertical-swipe video feed that plays one video at a time, with a mute toggle
 - Loading and error states, plus a placeholder icon when a single photo fails to load
 - Results cached on the device for 24 hours (a Pixabay API requirement)
-- Pixabay attribution link, as required by the API terms
+- Pixabay attribution links, as required by the API terms
 
 ## Roadmap
 
