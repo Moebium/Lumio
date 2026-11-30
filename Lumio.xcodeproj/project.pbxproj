@@ -6,8 +6,19 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		2B3A304F30BDB0DE004447C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000100000000;
+			remoteInfo = Lumio;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* Lumio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lumio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B3A304B30BDB0DE004447C4 /* LumioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LumioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BC2670630BB005B0063F95A /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -30,10 +41,20 @@
 			path = Lumio;
 			sourceTree = "<group>";
 		};
+		2B3A304C30BDB0DE004447C4 /* LumioTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LumioTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		000000000000000130000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		2B3A304830BDB0DE004447C4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 			);
@@ -46,6 +67,7 @@
 			children = (
 				2BC2670630BB005B0063F95A /* Secrets.xcconfig */,
 				000000000000000000000010 /* Lumio */,
+				2B3A304C30BDB0DE004447C4 /* LumioTests */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000120 /* Lumio.app */,
+				2B3A304B30BDB0DE004447C4 /* LumioTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -79,6 +102,27 @@
 			productReference = 000000000000000000000120 /* Lumio.app */;
 			productType = "com.apple.product-type.application";
 		};
+		2B3A304A30BDB0DE004447C4 /* LumioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B3A305130BDB0DE004447C4 /* Build configuration list for PBXNativeTarget "LumioTests" */;
+			buildPhases = (
+				2B3A304730BDB0DE004447C4 /* Sources */,
+				2B3A304830BDB0DE004447C4 /* Frameworks */,
+				2B3A304930BDB0DE004447C4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2B3A305030BDB0DE004447C4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2B3A304C30BDB0DE004447C4 /* LumioTests */,
+			);
+			name = LumioTests;
+			productName = LumioTests;
+			productReference = 2B3A304B30BDB0DE004447C4 /* LumioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -86,11 +130,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					000000000000000100000000 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					2B3A304A30BDB0DE004447C4 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 000000000000000100000000;
 					};
 				};
 			};
@@ -109,12 +157,18 @@
 			projectRoot = "";
 			targets = (
 				000000000000000100000000 /* Lumio */,
+				2B3A304A30BDB0DE004447C4 /* LumioTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		000000000000000140000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		2B3A304930BDB0DE004447C4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -127,7 +181,20 @@
 			files = (
 			);
 		};
+		2B3A304730BDB0DE004447C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2B3A305030BDB0DE004447C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000100000000 /* Lumio */;
+			targetProxy = 2B3A304F30BDB0DE004447C4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		000000000000000011000000 /* Debug configuration for PBXProject "Lumio" */ = {
@@ -346,6 +413,49 @@
 			};
 			name = Release;
 		};
+		2B3A305230BDB0DE004447C4 /* Debug configuration for PBXNativeTarget "LumioTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moebium.LumioTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lumio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Lumio";
+			};
+			name = Debug;
+		};
+		2B3A305330BDB0DE004447C4 /* Release configuration for PBXNativeTarget "LumioTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moebium.LumioTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lumio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Lumio";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -362,6 +472,14 @@
 			buildConfigurations = (
 				000000000000000111000000 /* Debug configuration for PBXNativeTarget "Lumio" */,
 				000000000000000112000000 /* Release configuration for PBXNativeTarget "Lumio" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		2B3A305130BDB0DE004447C4 /* Build configuration list for PBXNativeTarget "LumioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B3A305230BDB0DE004447C4 /* Debug configuration for PBXNativeTarget "LumioTests" */,
+				2B3A305330BDB0DE004447C4 /* Release configuration for PBXNativeTarget "LumioTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
