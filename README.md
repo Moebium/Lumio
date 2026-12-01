@@ -20,6 +20,7 @@ A SwiftUI photo and video feed app for iOS, powered by the Pixabay API.
 - Loading and error states, plus a placeholder icon when a single photo fails to load
 - Results cached on the device for 24 hours (a Pixabay API requirement)
 - Pixabay attribution links, as required by the API terms
+- Unit tests (XCTest) that run against a mock service, thanks to protocol-based dependency injection
 
 ## Roadmap
 
@@ -27,7 +28,7 @@ A SwiftUI photo and video feed app for iOS, powered by the Pixabay API.
 - [x] Photo detail screen
 - [x] Like and save favorites (stored locally)
 - [x] Video feed with vertical swipe
-- [ ] Unit tests with a mock service
+- [x] Unit tests with a mock service
 - [x] App icon and screenshots
 
 ## Built with
